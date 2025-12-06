@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart — ILL INTENTIONS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="minimal-nav">
+        <a href="index.html">ILL INTENTIONS</a>
+        <a href="work.html">Work</a>
+        <a href="photography.html">Archives</a>
+        <a href="videos.html">Videos</a>
+        <a href="books + zines.html">Books + Zines</a>
+        <a href="shop.html">Shop</a>
+        <a href="info.html">Info</a>
+        <a href="exhibitions.html">Exhibitions</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/illintentions" target="_blank">Instagram</a>
+        <a href="cart.html" class="cart-link active">Cart (<span id="cartCount">0</span>)</a>
+    </header>
+
+    <section class="cart-page">
+        <h1>Shopping Cart</h1>
+        
+        <div class="cart-container">
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                <div class="cart-summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Shipping:</span>
+                    <span id="cartShipping">$10.00</span>
+                </div>
+                <div class="cart-summary-row cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="window.location.href='checkout.html'">
+                    Proceed to Checkout
+                </button>
+                <a href="shop.html" class="continue-shopping">Continue Shopping</a>
+            </div>
+        </div>
+
+        <div class="empty-cart" id="emptyCart" style="display: none;">
+            <p>Your cart is empty</p>
+            <a href="shop.html" class="shop-btn">Go to Shop</a>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books + Zines — ILL INTENTIONS</title>
+    <style>
+
+        /* --- Global Variables and Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0a0a0a;
+            --secondary-color: #666;
+            --background-color: #f5f1e8;
+            --border-color: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Adjusted body for right-side navigation layout on desktop */
+        body {
+            /* Pushes main content to the left to clear the right-fixed navigation (160px width) */
+            margin-left: 0; 
+            margin-right: 160px; 
+            padding: 0; /* Remove default padding */
+            font-family: 'Courier New', 'Courier', monospace;
+            font-size: 11px;
+            letter-spacing: 0.02em;
+            background: var(--background-color);
+            color: var(--primary-color);
+            line-height: 1.5;
+        }
+
+        /* --- Fixed Right-Side Navigation Styles --- */
+        .minimal-nav {
+            position: fixed;
+            top: 0;
+            /* Anchored to the right side */
+            left: auto; 
+            right: 0; 
+            width: 160px; /* Fixed width */
+            height: 100vh;
+            display: flex;
+            flex-direction: column; 
+            justify-content: flex-start;
+            padding: 40px 20px;
+            /* Border removed to match the request */
+            border-bottom: none;
+            z-index: 50; 
+            background: var(--background-color);
+            overflow-y: auto; 
+            overflow-x: hidden;
+        }
+
+        .minimal-nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            /* Vertical spacing for links */
+            margin: 8px 0; 
+            font-size: 10px; /* Small font size for links */
+            transition: color 0.3s ease;
+        }
+
+        .minimal-nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        .minimal-nav a:first-child {
+            /* Site Title */
+            margin-bottom: 30px; 
+            margin-top: 0;
+            margin-left: 0;
+            margin-right: 0;
+            font-size: 13px; /* Slightly larger font size for the title */
+            letter-spacing: 0.15em;
+        }
+       
+        .minimal-nav a:last-child {
+            margin-right: 0;
+        }
+
+
+        /* --- Archive Container --- */
+        .publications-archive {
+            /* Max width for content area before nav */
+            max-width: 900px; 
+            margin: 0 auto;
+            /* Padding for the main content area */
+            padding: 60px 40px; 
+            min-height: 100vh;
+        }
+        
+        /* New Style for the Section Label */
+        .section-label {
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+        }
+
+        /* Archive Header */
+        .archive-header {
+            margin-bottom: 60px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .archive-header h1 {
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .archive-subtitle {
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        /* Catalog List */
+        .archive-catalog {
+            margin-bottom: 60px;
+        }
+
+        .catalog-entry {
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .catalog-entry:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .catalog-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 100px 150px 40px;
+            gap: 20px;
+            padding: 20px 0;
+            cursor: pointer;
+            align-items: center;
+        }
+
+        .catalog-number {
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .catalog-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .catalog-entry:hover .catalog-title {
+            color: #8b7355;
+        }
+
+        .catalog-year {
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            color: var(--secondary-color);
+        }
+
+        .catalog-format {
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .catalog-expand {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            transition: transform 0.3s ease;
+            color: var(--primary-color);
+        }
+
+        .catalog-entry.expanded .catalog-expand {
+            transform: rotate(45deg);
+        }
+
+        /* Expanded Content */
+        .catalog-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .catalog-entry.expanded .catalog-details {
+            max-height: 500px;
+        }
+
+        .catalog-details-inner {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            padding: 0 0 30px 100px; 
+        }
+
+        .catalog-preview {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .catalog-info {
+            padding-top: 10px;
+        }
+
+        .catalog-description {
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .catalog-specs {
+            margin-bottom: 20px;
+        }
+
+        .catalog-spec-item {
+            font-size: 10px;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .catalog-spec-item strong {
+            display: inline-block;
+            width: 100px;
+            color: var(--secondary-color);
+        }
+
+        .catalog-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .catalog-btn {
+            padding: 8px 20px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            font-family: 'Courier New', 'Courier', monospace;
+            color: var(--primary-color);
+        }
+
+        .catalog-btn.primary {
+            background: var(--primary-color);
+            color: var(--background-color);
+        }
+
+        .catalog-btn:hover {
+            background: var(--primary-color);
+            color: var(--background-color);
+        }
+
+        .catalog-status {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: bold;
+            background: var(--primary-color);
+            color: var(--background-color);
+            margin-left: 10px;
+        }
+
+        .catalog-status.sold-out {
+            background: var(--secondary-color);
+        }
+
+        .catalog-status.available {
+            background: #2d7a3e;
+        }
+
+        /* Archive Footer */
+        .archive-footer {
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .archive-footer p {
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            color: var(--secondary-color);
+        }
+
+        /* Mobile Responsive (Revert to top bar) */
+        @media (max-width: 768px) {
+           
+            /* Revert to Top Nav on small screens */
+            .minimal-nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: auto;
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 15px 0;
+                border-left: none;
+                border-bottom: 1px solid var(--primary-color);
+                overflow-x: auto;
+                white-space: nowrap; /* Prevent wrapping links */
+            }
+            .minimal-nav a {
+                margin: 0 10px;
+                flex-shrink: 0;
+            }
+            .minimal-nav a:first-child {
+                margin-left: 20px;
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+            .minimal-nav a:last-child {
+                margin-right: 20px;
+            }
+           
+            body {
+                /* Reset margin-right and add padding-top for the top nav */
+                margin-right: 0; 
+                padding-top: 50px; 
+            }
+           
+            .publications-archive {
+                padding: 30px 20px;
+            }
+
+            .catalog-row {
+                grid-template-columns: 1fr 30px;
+                gap: 10px;
+            }
+
+            .catalog-number,
+            .catalog-year,
+            .catalog-format {
+                display: none;
+            }
+
+            .catalog-details-inner {
+                grid-template-columns: 1fr;
+                padding: 0 0 30px 0;
+                gap: 20px;
+            }
+
+            .catalog-preview {
+                max-width: 250px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="minimal-nav">
+        <a href="index.html">ILL INTENTIONS</a>
+        <a href="work.html">Work</a>
+        <a href="photography.html">Archives</a>
+        <a href="videos.html">Videos</a>
+        <a href="books + zines.html">Books + Zines</a>
+        <a href="shop.html">Shop</a>
+        <a href="info.html">Info</a>
+        <a href="exhibitions.html">Exhibitions</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/illintentions" target="_blank">Instagram</a>
+    </header>
+
+    <div class="publications-archive">
+        
+        <div class="section-label">Publications / Catalog</div> 
+
+        <div class="archive-header">
+            <h1>PUBLICATIONS INDEX</h1>
+            <p class="archive-subtitle">Books, Zines & Printed Matter — 2022–2024</p>
+        </div>
+
+        <div class="archive-catalog" id="catalogList">
+            </div>
+
+        <div class="archive-footer">
+            <p>For inquiries about sold-out publications or bulk orders, please contact the studio directly.</p>
+        </div>
+    </div>
+
+    <script>
+        // Sample catalog data
+        const catalogData = [
+            {
+                number: "PUB-001",
+                title: "PROCESS NOTES VOL. 1",
+                year: "2024",
+                format: "HARDCOVER",
+                status: "available",
+                description: "A comprehensive collection of studio process documentation, sketches, and reflections from 2023-2024. Limited edition of 500 numbered copies.",
+                specs: {
+                    pages: "184 pages",
+                    size: "8.5 × 11 inches",
+                    binding: "Thread-sewn hardcover",
+                    paper: "Mohawk Superfine 80lb"
+                }
+            },
+            {
+                number: "PUB-002",
+                title: "DIGITAL ARCHAEOLOGY",
+                year: "2023",
+                format: "SOFTCOVER",
+                status: "sold-out",
+                description: "An exploration of digital artifacts and obsolete technologies through photography and essays. Second edition in production.",
+                specs: {
+                    pages: "96 pages",
+                    size: "7 × 9 inches",
+                    binding: "Perfect bound",
+                    paper: "Recycled newsprint"
+                }
+            },
+            {
+                number: "ZINE-003",
+                title: "FRAGMENTS 2023",
+                year: "2023",
+                format: "RISOGRAPH",
+                status: "available",
+                description: "A photographic essay printed in three colors. Hand-bound limited edition of 100 copies on French Paper.",
+                specs: {
+                    pages: "32 pages",
+                    size: "5.5 × 8.5 inches",
+                    binding: "Saddle stitch",
+                    paper: "French Paper Co."
+                }
+            },
+            {
+                number: "ZINE-004",
+                title: "STUDIO BULLETIN #4",
+                year: "2024",
+                format: "RISOGRAPH",
+                status: "available",
+                description: "Quarterly studio newsletter featuring recent works, exhibitions, and studio news. Free with any purchase.",
+                specs: {
+                    pages: "16 pages",
+                    size: "8.5 × 11 inches",
+                    binding: "Folded & saddle stitch",
+                    paper: "Newsprint"
+                }
+            },
+            {
+                number: "PUB-005",
+                title: "COLLISIONS: AN INDEX",
+                year: "2022",
+                format: "HARDCOVER",
+                status: "available",
+                description: "Exhibition catalog from the Collisions series. Features 45 full-page reproductions and critical essays by three writers.",
+                specs: {
+                    pages: "128 pages",
+                    size: "9 × 12 inches",
+                    binding: "Case bound hardcover",
+                    paper: "Mohawk Via 100lb"
+                }
+            },
+            {
+                number: "ZINE-006",
+                title: "EPHEMERA COLLECTION",
+                year: "2024",
+                format: "BOXED SET",
+                status: "available",
+                description: "A collection of printed ephemera, postcards, and prints from 2023-2024. Each box is unique.",
+                specs: {
+                    contents: "12+ pieces",
+                    size: "Various sizes",
+                    packaging: "Custom letterpress box",
+                    edition: "Edition of 50"
+                }
+            }
+        ];
+
+        // Build catalog list
+        function buildCatalog() {
+            const catalogList = document.getElementById('catalogList');
+           
+            catalogData.forEach(item => {
+                const entry = document.createElement('div');
+                entry.className = 'catalog-entry';
+               
+                const statusClass = item.status === 'available' ? 'available' : 'sold-out';
+                const statusText = item.status === 'available' ? 'Available' : 'Sold Out';
+               
+                entry.innerHTML = `
+                    <div class="catalog-row">
+                        <div class="catalog-number">${item.number}</div>
+                        <div class="catalog-title">
+                            ${item.title}
+                            <span class="catalog-status ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="catalog-year">${item.year}</div>
+                        <div class="catalog-format">${item.format}</div>
+                        <div class="catalog-expand">+</div>
+                    </div>
+                    <div class="catalog-details">
+                        <div class="catalog-details-inner">
+                            <div class="catalog-preview">COVER PREVIEW</div>
+                            <div class="catalog-info">
+                                <p class="catalog-description">${item.description}</p>
+                                <div class="catalog-specs">
+                                    ${Object.entries(item.specs).map(([key, value]) => 
+                                        `<div class="catalog-spec-item"><strong>${key.toUpperCase()}:</strong> ${value}</div>`
+                                    ).join('')}
+                                </div>
+                                <div class="catalog-actions">
+                                    <button class="catalog-btn primary">VIEW DETAILS</button>
+                                    ${item.status === 'available' ? 
+                                        '<button class="catalog-btn">PURCHASE</button>' : 
+                                        '<button class="catalog-btn">NOTIFY WHEN AVAILABLE</button>'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+               
+                // Add click handler to toggle expansion
+                const row = entry.querySelector('.catalog-row');
+                row.addEventListener('click', () => {
+                    entry.classList.toggle('expanded');
+                });
+               
+                catalogList.appendChild(entry);
+            });
+        }
+
+        // Initialize catalog on page load
+        buildCatalog();
+    </script>
+</body>
+</html>

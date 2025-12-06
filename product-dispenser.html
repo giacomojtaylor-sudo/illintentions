@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pysche Organic Cheech Wizard Dispenser — ILL INTENTIONS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="minimal-nav">
+        <a href="index.html">ILL INTENTIONS</a>
+        <a href="work.html">Work</a>
+        <a href="photography.html">Archives</a>
+        <a href="videos.html">Videos</a>
+        <a href="books + zines.html">Books + Zines</a>
+        <a href="shop.html">Shop</a>
+        <a href="info.html">Info</a>
+        <a href="exhibitions.html">Exhibitions</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/illintentions" target="_blank">Instagram</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="cartCount">0</span>)</a>
+    </header>
+
+    <section class="product-page">
+        <a href="shop.html" class="back-link">← Back to Shop</a>
+        
+        <div class="product-container-centered">
+            <!-- Photo Gallery - Centered -->
+            <div class="product-gallery-centered">
+                <div class="product-main-image">
+                    <img src="images/products/dispenser/1.jpg" alt="Pysche Organic Cheech Wizard Dispenser" id="mainProductImage" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'400\'%3E%3Crect width=\'400\' height=\'400\' fill=\'%23f0f0f0\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%23999\' font-size=\'20\'%3EPysche Organic Cheech Wizard Dispenser%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="product-thumbnails" id="productThumbnails"></div>
+            </div>
+
+            <!-- Product Info - Below Photos -->
+            <div class="product-info-centered">
+                <h1 class="product-name">Pysche Organic Cheech Wizard Dispenser</h1>
+                <p class="product-price">$60.00</p>
+
+                <div class="product-quantity">
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" value="1" min="1" max="10">
+                </div>
+
+                <button class="add-to-cart-btn" onclick="addToCart('dispenser', 'Pysche Organic Cheech Wizard Dispenser', 60)">
+                    Add to Cart
+                </button>
+                
+                <!-- Description - Below Add to Cart -->
+                <div class="product-description">
+                    <p>[Add your description here]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script>
+        loadProductImages('images/products/dispenser', 'dispenser');
+    </script>
+</body>
+</html>

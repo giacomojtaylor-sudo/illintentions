@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives — ILL INTENTIONS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="minimal-nav">
+    <a href="index.html">ILL INTENTIONS</a>
+    <a href="work.html">Work</a>
+    <a href="photography.html">Archives</a>
+    <a href="videos.html">Videos</a>
+    <a href="books + zines.html">Books + Zines</a>
+    <a href="shop.html">Shop</a>
+    <a href="info.html">Info</a>
+    <a href="exhibitions.html">Exhibitions</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://www.instagram.com/illintentions" target="_blank">Instagram</a>
+</header>
+
+    <!-- Collections Grid View -->
+    <section class="archives-collections" id="collectionsView">
+        <div class="series-header">
+            <h2 class="series-title">Photo Collections</h2>
+            <span class="series-year">2024</span>
+        </div>
+        <div class="collections-grid" id="collectionsGrid">
+            <!-- Collections will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Photo Gallery View -->
+    <section class="archives-gallery" id="galleryView" style="display: none;">
+        <div class="gallery-header">
+            <button class="back-btn" id="backBtn">← Back to Collections</button>
+            <h2 class="gallery-title" id="galleryTitle"></h2>
+        </div>
+        <div class="photo-gallery-container" id="photoGalleryContainer">
+            <!-- Photos will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Lightbox for enlarged photos -->
+    <div class="photo-lightbox" id="photoLightbox">
+        <button class="lightbox-close" id="lightboxCloseBtn">×</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+        <img src="" alt="Enlarged Photo" id="lightboxImg">
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
